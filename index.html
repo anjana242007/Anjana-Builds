@@ -23,11 +23,12 @@
     d.classList.add('wait');
     setTimeout(function(){ d.classList.remove('wait'); },2200);
     if('IntersectionObserver' in window) d.classList.add('rv-on');
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js';
-    s.async=true;
-    s.onload=function(){ (PF.q.anime||[]).splice(0).forEach(function(f){ try{f();}catch(e){console.error(e);} }); };
-    document.head.appendChild(s);
+    [['anime','https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js'],
+     ['Matter','https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js']].forEach(function(l){
+      var s=document.createElement('script'); s.src=l[1]; s.async=true;
+      s.onload=function(){ (PF.q[l[0]]||[]).splice(0).forEach(function(f){ try{f();}catch(e){console.error(e);} }); };
+      document.head.appendChild(s);
+    });
   }
 })();
 </script>
@@ -227,6 +228,42 @@ html.wait .hero-media{opacity:0;transform:translateY(24px) scale(.97)}
 .skills-open-all-btn{display:inline-flex;align-items:center;gap:8px;font:500 12.5px var(--mono);color:var(--bg);background:var(--ink);border:1px solid var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .22s ease;box-shadow:0 6px 18px -8px rgba(20,20,19,.4)}
 .skills-open-all-btn:hover{background:#2B2926;transform:translateY(-1px)}
 .skills-open-all-btn svg{width:14px;height:14px}
+
+/* Matter.js Interactive Falling Physics Skill Playground (Warm Editorial Palette) */
+.pg{margin-top:8px}
+.pg-stage{position:relative;border:1px solid var(--line-strong);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-card);padding:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;overflow:hidden}
+.pg-stage.pg-live{display:block;padding:0;touch-action:pan-y}
+.pg-bin{position:absolute;border:1px solid var(--line);border-radius:18px;background:var(--bg);pointer-events:none;transition:border-color .2s ease}
+.pg-bin b{position:absolute;top:12px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 10.5px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.pg-bin b i{font-style:normal;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.pg-bin[data-cat="prog"]{border-color:rgba(20,20,19,.24);background:#F7F5F0}
+.pg-bin[data-cat="prog"] b{color:#141413}
+.pg-bin[data-cat="analysis"]{border-color:rgba(139,94,60,.30);background:#FAF4EE}
+.pg-bin[data-cat="analysis"] b{color:#7A4E2E}
+.pg-bin[data-cat="db"]{border-color:rgba(122,104,54,.30);background:#F9F6EC}
+.pg-bin[data-cat="db"] b{color:#665629}
+.pg-bin[data-cat="bi"]{border-color:rgba(122,62,72,.30);background:#F9F1F2}
+.pg-bin[data-cat="bi"] b{color:#6E333E}
+.pg-bin[data-cat="tools"]{border-color:rgba(75,99,89,.30);background:#F1F6F4}
+.pg-bin[data-cat="tools"] b{color:#3C544A}
+
+.pg-chip{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;font:500 12.5px/1 var(--sans);white-space:nowrap;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 3px 10px -4px rgba(20,20,19,.12);transition:box-shadow .2s ease,background .2s ease,color .2s ease;-webkit-user-select:none;user-select:none}
+.pg-stage.pg-live .pg-chip{position:absolute;top:0;left:0;will-change:transform;cursor:grab;touch-action:none}
+.pg-stage.pg-live .pg-chip.grab{cursor:grabbing;z-index:10;box-shadow:0 14px 28px -10px rgba(20,20,19,.28)}
+.pg-chip[data-cat="prog"]{border-color:rgba(20,20,19,.45);background:#F1EDE5;color:#141413}
+.pg-chip[data-cat="analysis"]{border-color:rgba(139,94,60,.45);background:#F7ECE1;color:#5E3B20}
+.pg-chip[data-cat="db"]{border-color:rgba(122,104,54,.45);background:#F5EFD9;color:#4F421C}
+.pg-chip[data-cat="bi"]{border-color:rgba(122,62,72,.45);background:#F6E5E8;color:#592730}
+.pg-chip[data-cat="tools"]{border-color:rgba(75,99,89,.45);background:#E5EFEA;color:#2E4239}
+.pg-chip:hover{filter:brightness(.97);box-shadow:0 8px 18px -6px rgba(20,20,19,.2)}
+
+.pg-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px}
+.pg-drop{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;border-radius:999px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font:500 13.5px var(--sans);cursor:pointer;box-shadow:var(--shadow-sm);transition:all .22s ease}
+.pg-drop:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(20,20,19,.35)}
+.pg-drop svg{width:15px;height:15px;transition:transform .35s ease}
+.pg-drop:hover svg{transform:rotate(-180deg)}
+.pg-hint{font:400 12px var(--mono);color:var(--muted-light);text-align:center}
+.pg-caption{margin-top:16px;text-align:center;font-size:14.5px;color:var(--muted);max-width:560px;margin-inline:auto}
 
 .skill-cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .sc-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:left;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease,background .25s ease;min-height:176px}
@@ -717,56 +754,51 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
         </button>
       </div>
 
-      <!-- Advanced Interactive 5-Category Pop-Up Launcher -->
+      <!-- Interactive Matter.js Physics Skill Playground (Drag, Toss, Drop Again, Click for Pop-Up Details) -->
       <div class="skills-drawer-head rv">
-        <h3>Interactive Skill Explorer · Click any category to open pop-up</h3>
+        <h3>Interactive Toolkit · Drop, drag &amp; click any skill for project details</h3>
         <button type="button" class="skills-open-all-btn js-skill-trigger" data-cat="all" data-skill="">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <span>Explore All Skills</span>
         </button>
       </div>
 
-      <div class="skill-cat-grid rv" id="skillCatGrid">
-        <button type="button" class="sc-card js-skill-trigger" data-cat="prog" data-skill="Python">
-          <div>
-            <div class="sc-top"><span class="sc-idx">01</span><span class="sc-count">1 Skill</span></div>
-            <h4>Programming</h4>
-            <p class="sc-preview">Python</p>
-          </div>
-          <span class="sc-foot">Open Pop-Up ↗</span>
-        </button>
-        <button type="button" class="sc-card js-skill-trigger" data-cat="analysis" data-skill="Pandas">
-          <div>
-            <div class="sc-top"><span class="sc-idx">02</span><span class="sc-count">7 Skills</span></div>
-            <h4>Data Analysis</h4>
-            <p class="sc-preview">Pandas · NumPy · Matplotlib · Seaborn · EDA</p>
-          </div>
-          <span class="sc-foot">Open Pop-Up ↗</span>
-        </button>
-        <button type="button" class="sc-card js-skill-trigger" data-cat="db" data-skill="SQL">
-          <div>
-            <div class="sc-top"><span class="sc-idx">03</span><span class="sc-count">2 Skills</span></div>
-            <h4>Databases</h4>
-            <p class="sc-preview">SQL · MySQL</p>
-          </div>
-          <span class="sc-foot">Open Pop-Up ↗</span>
-        </button>
-        <button type="button" class="sc-card js-skill-trigger" data-cat="bi" data-skill="Power BI">
-          <div>
-            <div class="sc-top"><span class="sc-idx">04</span><span class="sc-count">3 Skills</span></div>
-            <h4>Business Intelligence</h4>
-            <p class="sc-preview">Power BI · KPI Analysis · Dashboards</p>
-          </div>
-          <span class="sc-foot">Open Pop-Up ↗</span>
-        </button>
-        <button type="button" class="sc-card js-skill-trigger" data-cat="tools" data-skill="Excel">
-          <div>
-            <div class="sc-top"><span class="sc-idx">05</span><span class="sc-count">5 Skills</span></div>
-            <h4>Tools</h4>
-            <p class="sc-preview">Excel · Git · GitHub · Jupyter · PyCharm</p>
-          </div>
-          <span class="sc-foot">Open Pop-Up ↗</span>
-        </button>
+      <div class="pg rv" id="pg">
+        <div class="pg-stage" id="pgStage" role="group" aria-label="Interactive physics skill bins grouped by category">
+          <!-- Programming (1) -->
+          <button type="button" class="pg-chip" data-cat="prog" data-skill="Python">Python</button>
+          <!-- Data Analysis (7) -->
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Pandas">Pandas</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="NumPy">NumPy</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Matplotlib">Matplotlib</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Seaborn">Seaborn</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Data Cleaning">Data Cleaning</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Data Validation">Data Validation</button>
+          <button type="button" class="pg-chip" data-cat="analysis" data-skill="Exploratory Data Analysis (EDA)">EDA</button>
+          <!-- Databases (2) -->
+          <button type="button" class="pg-chip" data-cat="db" data-skill="SQL">SQL</button>
+          <button type="button" class="pg-chip" data-cat="db" data-skill="MySQL">MySQL</button>
+          <!-- Business Intelligence (5) -->
+          <button type="button" class="pg-chip" data-cat="bi" data-skill="Power BI">Power BI</button>
+          <button type="button" class="pg-chip" data-cat="bi" data-skill="DAX">DAX</button>
+          <button type="button" class="pg-chip" data-cat="bi" data-skill="KPI Analysis">KPI Analysis</button>
+          <button type="button" class="pg-chip" data-cat="bi" data-skill="Dashboard Development">Dashboard Development</button>
+          <button type="button" class="pg-chip" data-cat="bi" data-skill="Data Visualization">Data Visualization</button>
+          <!-- Tools (5) -->
+          <button type="button" class="pg-chip" data-cat="tools" data-skill="Excel">Excel</button>
+          <button type="button" class="pg-chip" data-cat="tools" data-skill="Git">Git</button>
+          <button type="button" class="pg-chip" data-cat="tools" data-skill="GitHub">GitHub</button>
+          <button type="button" class="pg-chip" data-cat="tools" data-skill="Jupyter Notebook">Jupyter Notebook</button>
+          <button type="button" class="pg-chip" data-cat="tools" data-skill="PyCharm">PyCharm</button>
+        </div>
+        <div class="pg-actions">
+          <button type="button" class="pg-drop" id="pgDrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Drop again
+          </button>
+          <span class="pg-hint">Drag &amp; toss chips inside their bin · Tap any skill to open details</span>
+        </div>
+        <p class="pg-caption">Continuously developing my skills in SQL, Python, Power BI, and data analytics through hands-on practice and real-world projects.</p>
       </div>
     </div>
   </section>
@@ -1335,8 +1367,10 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
       {name:'SQL',cat:'db',tag:'Querying',desc:'Writing structured analytical queries using joins, filtering, grouping, and aggregations to answer revenue, customer, and delivery questions.',repos:['ecom']},
       {name:'MySQL',cat:'db',tag:'Database',desc:'Setting up and querying the 9-table Brazilian Olist E-Commerce relational database with documented SQL validation checks.',repos:['ecom']},
       {name:'Power BI',cat:'bi',tag:'BI',desc:'Designing interactive single- and multi-page dashboards with DAX measures, Power Query prep, KPI cards, charts, and slicers.',repos:['ecom','hr','retail']},
+      {name:'DAX',cat:'bi',tag:'Measures',desc:'Writing calculated measures and analytical KPI formulas in Power BI (revenue, freight share, attrition rate, profit margin, and repeat-customer rate).',repos:['ecom','hr','retail']},
       {name:'KPI Analysis',cat:'bi',tag:'Metrics',desc:'Defining and calculating Total Sales, Profit Margin, Distinct Orders, Attrition Rate, Repeat Customer Rate, and On-Time Delivery Rate.',repos:['ecom','hr','retail']},
       {name:'Dashboard Development',cat:'bi',tag:'Reporting',desc:'Translating validated datasets into clean, recruiter- and stakeholder-ready interactive reports with transparent data notes.',repos:['ecom','hr','retail']},
+      {name:'Data Visualization',cat:'bi',tag:'Visuals',desc:'Selecting clear trend lines, bar comparisons, donut shares, and slicers so business patterns remain readable at a glance.',repos:['ecom','hr','retail']},
       {name:'Excel',cat:'tools',tag:'Tool',desc:'Spreadsheet analysis using pivot tables, formulas, and summary charts for quick exploratory checks and reporting.',repos:['retail']},
       {name:'Git',cat:'tools',tag:'VCS',desc:'Tracking project changes, structuring clean commits, and managing repositories reliably across local development and GitHub.',repos:['ecom','hr','retail']},
       {name:'GitHub',cat:'tools',tag:'Platform',desc:'Publishing structured repositories with READMEs, screenshots, notebooks, SQL scripts, and live GitHub Pages deployment.',repos:['ecom','hr','retail']},
@@ -1416,6 +1450,7 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
       document.body.style.overflow='hidden';
       setTimeout(function(){ if(closeBtn) closeBtn.focus(); },50);
     }
+    window.PF_openSkillModal=openSkillModal;
 
     function closeSkillModal(){
       modal.classList.remove('open');
@@ -1787,6 +1822,247 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
       });
     }
   });
+
+  /* ---------- Matter.js Interactive Falling Skill Playground ---------- */
+  var pg=$('#pg'), stage=$('#pgStage');
+  if(pg && stage){
+    /* Fallback click handler when Matter.js hasn't loaded or reduced-motion is on */
+    function bindStaticClicks(){
+      $$('.pg-chip',stage).forEach(function(ch){
+        ch.addEventListener('click',function(){
+          if(stage.classList.contains('pg-live')) return;
+          if(window.PF_openSkillModal) window.PF_openSkillModal(ch.dataset.cat||'all',ch.dataset.skill||'');
+        });
+      });
+    }
+    bindStaticClicks();
+    if(!reduce){
+      PF.on('Matter',function(){
+        var fontsReady=(document.fonts&&document.fonts.ready)?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1500);})]):Promise.resolve();
+        fontsReady.then(function(){
+          try{ initPlayground(window.Matter); }
+          catch(err){ console.error('playground',err); stage.classList.remove('pg-live'); }
+        });
+      });
+    }
+  }
+
+  function initPlayground(M){
+    var Engine=M.Engine, Bodies=M.Bodies, Body=M.Body, Composite=M.Composite, Constraint=M.Constraint, Sleeping=M.Sleeping;
+    var rand=function(a,b){ return a+Math.random()*(b-a); };
+    var CATS=[
+      ['prog','Programming'],
+      ['analysis','Data Analysis'],
+      ['db','Databases'],
+      ['bi','Business Intelligence'],
+      ['tools','Tools']
+    ];
+    var GAP=7, PADX=14, LABEL=38;
+    var chips=$$('.pg-chip',stage);
+    /* Measure exact pill dimensions in static flow before switching to physics */
+    var sizes=chips.map(function(c){ return {w:Math.ceil(c.offsetWidth)+2,h:Math.ceil(c.offsetHeight)}; });
+    chips.forEach(function(c,i){ c.style.width=sizes[i].w+'px'; c.style.height=sizes[i].h+'px'; });
+    var chipH=Math.max.apply(null,sizes.map(function(s){ return s.h; }));
+    stage.classList.add('pg-live');
+
+    var cats=CATS.map(function(c){
+      var its=[], maxw=0, tot=0;
+      chips.forEach(function(el,k){
+        if(el.dataset.cat===c[0]){ its.push(k); maxw=Math.max(maxw,sizes[k].w); tot+=sizes[k].w+GAP; }
+      });
+      return {key:c[0],label:c[1],its:its,maxw:maxw,tot:tot};
+    });
+
+    function needH(cat,bw){
+      if(!cat.its.length) return LABEL+30;
+      var avg=cat.tot/cat.its.length;
+      var perRow=Math.max(1,Math.floor((bw-PADX*2)/avg));
+      return LABEL+Math.ceil(Math.ceil(cat.its.length/perRow)*(chipH+GAP)*1.45)+30;
+    }
+
+    function layout(W){
+      var cols=W>=860?5:(W>=540?2:1), bins=[], rows=[], x, y=0;
+      var groups=[], widthsFor=null;
+      if(cols===5){
+        var mins=cats.map(function(c){ return Math.max(c.maxw+PADX*2+10, c.label.length*7.6+52); });
+        var sum=mins.reduce(function(a,b){ return a+b; },0);
+        if(sum>W) cols=2;
+        else{
+          var extra=W-sum, wt=cats.reduce(function(a,c){ return a+c.tot; },0);
+          widthsFor=cats.map(function(c,i){ return mins[i]+extra*c.tot/wt; });
+          groups=[[0,1,2,3,4]];
+        }
+      }
+      if(cols===2) groups=[[0,1],[2,3],[4]];
+      if(cols===1) groups=cats.map(function(c,i){ return [i]; });
+
+      var outerPad=10;
+      var innerW=W-outerPad*2;
+      y=outerPad;
+      groups.forEach(function(g,gi){
+        var scale=widthsFor?(innerW/W):1;
+        var widths=g.map(function(ci){ return widthsFor?widthsFor[ci]*scale:innerW/g.length; });
+        var rh=0;
+        g.forEach(function(ci,j){ rh=Math.max(rh,needH(cats[ci],widths[j])); });
+        if(cols===5) rh=Math.max(rh,248);
+        x=outerPad;
+        g.forEach(function(ci,j){ bins.push({ci:ci,row:gi,x:x,y:y,w:widths[j],h:rh}); x+=widths[j]; });
+        rows.push({y:y,h:rh}); y+=rh;
+      });
+      return {bins:bins,rows:rows,H:y+outerPad};
+    }
+
+    var engine=Engine.create({enableSleeping:true});
+    engine.gravity.y=1.15; engine.positionIterations=8; engine.velocityIterations=6;
+    var W=stage.clientWidth, L=null, walls=[], binEls=[], items=[];
+
+    function build(){
+      L=layout(W);
+      stage.style.height=L.H+'px';
+      binEls.forEach(function(e){ e.remove(); }); binEls=[];
+      L.bins.forEach(function(b){
+        var c=cats[b.ci], el=document.createElement('div');
+        el.className='pg-bin'; el.setAttribute('data-cat',c.key); el.setAttribute('aria-hidden','true');
+        el.style.cssText='left:'+(b.x+4)+'px;top:'+(b.y+4)+'px;width:'+(b.w-8)+'px;height:'+(b.h-8)+'px';
+        el.innerHTML='<b><span>'+c.label+'</span><i>'+c.its.length+'</i></b>';
+        stage.insertBefore(el,stage.firstChild); binEls.push(el);
+      });
+      if(walls.length) Composite.remove(engine.world,walls);
+      walls=[];
+      L.rows.forEach(function(row,r){
+        var f={category:1<<r,mask:0xFFFF}, o={isStatic:true,friction:.55,restitution:.12,collisionFilter:f};
+        var bottom=row.y+row.h-11;
+        walls.push(Bodies.rectangle(W/2,bottom+30,W+200,60,o));
+        walls.push(Bodies.rectangle(-12,bottom/2-1500,32,bottom+3000,o));
+        walls.push(Bodies.rectangle(W+12,bottom/2-1500,32,bottom+3000,o));
+        L.bins.forEach(function(b){
+          if(b.row===r) walls.push(Bodies.rectangle(b.x,bottom/2-1500,22,bottom+3000,o));
+        });
+        /* Right outer wall of last bin */
+        var lastBin=L.bins.filter(function(b){ return b.row===r; }).pop();
+        if(lastBin) walls.push(Bodies.rectangle(lastBin.x+lastBin.w,bottom/2-1500,22,bottom+3000,o));
+      });
+      Composite.add(engine.world,walls);
+      if(!items.length){
+        items=chips.map(function(el,i){
+          var s=sizes[i];
+          var b=Bodies.rectangle(W/2,-240,s.w,s.h,{chamfer:{radius:s.h/2},restitution:.18,friction:.42,frictionStatic:.75,frictionAir:.018,density:.0018,slop:.04});
+          Body.setInertia(b,Infinity);
+          Composite.add(engine.world,b);
+          return {el:el,body:b,w:s.w,h:s.h,bin:0};
+        });
+      }
+      items.forEach(function(it){
+        L.bins.forEach(function(b,bi){ if(cats[b.ci].key===it.el.dataset.cat) it.bin=bi; });
+        var r=L.bins[it.bin].row;
+        it.body.collisionFilter.category=1<<r; it.body.collisionFilter.mask=1<<r;
+      });
+    }
+    build();
+
+    function render(){
+      for(var i=0;i<items.length;i++){
+        var it=items[i], p=it.body.position;
+        it.el.style.transform='translate3d('+(p.x-it.w/2).toFixed(1)+'px,'+(p.y-it.h/2).toFixed(1)+'px,0)';
+      }
+    }
+
+    function drop(){
+      items.forEach(function(it,k){
+        var b=it.body, bn=L.bins[it.bin];
+        Sleeping.set(b,false);
+        var minX=bn.x+it.w/2+14, maxX=Math.max(minX+1,bn.x+bn.w-it.w/2-14);
+        Body.setPosition(b,{x:rand(minX,maxX),y:bn.y-it.h-(k%5)*38-rand(0,22)});
+        Body.setVelocity(b,{x:rand(-0.5,0.5),y:rand(0,1.5)});
+      });
+      render(); start();
+    }
+
+    var raf=0,running=false,last=0,acc=0,idle=0,visible=false,dragging=null,STEP=1000/60;
+    function tick(t){
+      if(!running) return;
+      acc+=Math.min(t-last,50); last=t;
+      var n=0;
+      while(acc>=STEP && n<3){ Engine.update(engine,STEP); acc-=STEP; n++; }
+      render();
+      var asleep=!dragging && items.every(function(it){ return it.body.isSleeping; });
+      idle=asleep?idle+1:0;
+      if(idle>45){ stop(); return; }
+      raf=requestAnimationFrame(tick);
+    }
+    function start(){
+      idle=0;
+      if(running||!visible||document.hidden) return;
+      running=true; last=performance.now(); acc=0; raf=requestAnimationFrame(tick);
+    }
+    function stop(){ running=false; cancelAnimationFrame(raf); }
+
+    var dropped=false;
+    var vio=new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible){ if(!dropped){ dropped=true; drop(); } else start(); } else stop();
+    },{threshold:.15});
+    vio.observe(stage);
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+
+    var dropBtn=$('#pgDrop');
+    if(dropBtn) dropBtn.addEventListener('click',function(){ visible=true; drop(); });
+
+    function local(it,e){
+      var r=stage.getBoundingClientRect(), bn=L.bins[it.bin];
+      return {
+        x:Math.max(bn.x+it.w/2+8,Math.min(bn.x+bn.w-it.w/2-8,e.clientX-r.left)),
+        y:Math.max(bn.y-60,Math.min(bn.y+bn.h-it.h/2-10,e.clientY-r.top))
+      };
+    }
+
+    items.forEach(function(it){
+      var el=it.el;
+      var downX=0, downY=0, moved=false;
+      el.addEventListener('pointerdown',function(e){
+        if(dragging||(e.pointerType==='mouse'&&e.button!==0)) return;
+        e.preventDefault();
+        downX=e.clientX; downY=e.clientY; moved=false;
+        try{ el.setPointerCapture(e.pointerId); }catch(_){}
+        var pt=local(it,e), b=it.body;
+        Sleeping.set(b,false);
+        var c=Constraint.create({pointA:{x:pt.x,y:pt.y},bodyB:b,pointB:{x:0,y:0},stiffness:.16,damping:.2,length:0});
+        Composite.add(engine.world,c);
+        dragging={id:e.pointerId,item:it,c:c};
+        el.classList.add('grab');
+        start();
+      });
+      el.addEventListener('pointermove',function(e){
+        if(!dragging||dragging.id!==e.pointerId||dragging.item!==it) return;
+        if(Math.hypot(e.clientX-downX,e.clientY-downY)>6) moved=true;
+        var pt=local(it,e); dragging.c.pointA.x=pt.x; dragging.c.pointA.y=pt.y;
+        Sleeping.set(it.body,false);
+      });
+      function release(e){
+        if(!dragging||dragging.item!==it||(e&&e.pointerId!==undefined&&dragging.id!==e.pointerId)) return;
+        Composite.remove(engine.world,dragging.c);
+        var v=it.body.velocity, sp=Math.hypot(v.x,v.y);
+        if(sp>16) Body.setVelocity(it.body,{x:v.x*16/sp,y:v.y*16/sp});
+        el.classList.remove('grab'); dragging=null; start();
+        if(!moved && e && e.type==='pointerup' && window.PF_openSkillModal){
+          window.PF_openSkillModal(el.dataset.cat||'all', el.dataset.skill||'');
+        }
+      }
+      el.addEventListener('pointerup',release);
+      el.addEventListener('pointercancel',release);
+      el.addEventListener('lostpointercapture',release);
+      el.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+    });
+
+    if('ResizeObserver' in window){
+      new ResizeObserver(function(){
+        var nw=stage.clientWidth;
+        if(nw===W||!nw) return;
+        W=nw; build(); if(dropped) drop();
+      }).observe(stage);
+    }
+    render();
+  }
 })();
 </script>
 </body>
