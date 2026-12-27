@@ -131,7 +131,7 @@ html.wait .hero-anim{opacity:0;transform:translateY(18px)}
 html.wait .hero-media{opacity:0;transform:translateY(24px) scale(.97)}
 
 /* ==================== 1. HERO ==================== */
-.hero{min-height:100svh;display:flex;align-items:center;padding:108px 0 64px;border-top:0;position:relative;overflow:hidden}
+.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 44px;border-top:0;position:relative;overflow:hidden}
 .hero .wrap{width:100%}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(270px,380px);align-items:center;gap:clamp(36px,6vw,84px)}
 .hero-copy{min-width:0}
@@ -162,9 +162,32 @@ html.wait .hero-media{opacity:0;transform:translateY(24px) scale(.97)}
 .portrait-caption{margin-top:24px;width:100%;max-width:360px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-light)}
 .portrait-caption b{color:var(--ink);font-weight:500}
 
-.hero-scroll{display:flex;align-items:center;justify-content:space-between;margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light)}
+.hero-scroll{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light)}
 .hero-scroll a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);transition:transform .2s ease}
 .hero-scroll a:hover{transform:translateY(2px)}
+
+/* Editorial Career Roadmap: Immediate Focus -> Main Long-Term Goal (ML Engineer) */
+.roadmap{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:40px 0 0;width:100%}
+.rm-node{flex:0 1 348px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.rm-node:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.rm-tag{display:flex;align-items:center;gap:8px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rm-node b{display:block;margin-top:6px;font:400 26px/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.rm-node small{display:block;margin-top:4px;font:400 12.5px var(--mono);color:var(--muted)}
+.rm-now{border-color:var(--line-strong)}
+.rm-now .rm-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#3D7A5A;box-shadow:0 0 0 4px rgba(61,122,90,.16)}
+.rm-goal{background:var(--ink);border-color:var(--ink);box-shadow:0 16px 36px -18px rgba(20,20,19,.5)}
+.rm-goal .rm-tag{color:#DEC0A0}
+.rm-goal .rm-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#DEC0A0}
+.rm-goal b{color:var(--bg)}
+.rm-goal small{color:rgba(250,247,242,.72)}
+.rm-track{flex:1;min-width:96px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.rm-track i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.38;flex:none}
+@media(max-width:760px){
+  .roadmap{flex-direction:column;align-items:stretch;gap:10px;max-width:360px;margin:32px auto 0}
+  .rm-node{flex:none;text-align:center}
+  .rm-tag{justify-content:center}
+  .rm-track{flex:none;flex-direction:column;min-height:64px;min-width:0;padding:4px 0}
+}
 
 /* ==================== 2. ABOUT ==================== */
 .about-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,6vw,84px);align-items:start}
@@ -524,6 +547,20 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
             <b>Anjana Tanguturi</b>
             <span>Gurugram · India</span>
           </div>
+        </div>
+      </div>
+
+      <div class="roadmap hero-anim" id="roadmap" role="group" aria-label="Career roadmap: Immediate Data Analyst or Business Intelligence internship leading to main goal Machine Learning Engineer">
+        <div class="rm-node rm-now">
+          <span class="rm-tag">Immediate Focus</span>
+          <b>Data Analyst / BI Internship</b>
+          <small>Python · SQL · MySQL · Power BI</small>
+        </div>
+        <div class="rm-track" aria-hidden="true"></div>
+        <div class="rm-node rm-goal">
+          <span class="rm-tag">Main Goal · Long-Term</span>
+          <b>Machine Learning Engineer</b>
+          <small>Statistics · ML &amp; Model Development</small>
         </div>
       </div>
 
@@ -1164,6 +1201,11 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
 
   /* Animated role cycling: Data Analyst | AI/ML Enthusiast | Python Developer */
   (function(){
+    var tr=$('.rm-track');
+    if(tr) for(var n=0;n<12;n++) tr.appendChild(document.createElement('i'));
+  })();
+
+  (function(){
     var el=$('#roleCycle'); if(!el||reduce) return;
     var roles=['Data Analyst','AI/ML Enthusiast','Python Developer'], i=0;
     setInterval(function(){
@@ -1590,6 +1632,15 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
       .add({targets:heroCopy,opacity:1,translateY:0,duration:820,delay:A.stagger(95)});
     if(heroMedia){
       tl.add({targets:heroMedia,opacity:1,translateY:0,scale:1,duration:960},140);
+    }
+    var rmDots=$$('.rm-track i');
+    if(rmDots.length){
+      tl.finished.then(function(){
+        A({targets:rmDots,
+          opacity:[{value:1,duration:320},{value:.32,duration:520}],
+          scale:[{value:1.8,duration:320},{value:1,duration:520}],
+          delay:A.stagger(100),endDelay:480,loop:true,easing:'easeInOutSine'});
+      });
     }
   });
 })();
