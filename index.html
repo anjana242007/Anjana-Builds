@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="data/retail_sales_records.js"></script>
+<script src="data/ecommerce_cube.js"></script>
+<script src="data/hr_analytics_records.js"></script>
 <script>
 /* Progressive enhancement gate with failsafe so content is always readable. */
 (function(){
@@ -369,12 +371,34 @@ html.wait .hero-media{opacity:0;transform:translateY(24px) scale(.97)}
 .proj-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .proj-actions .btn{min-height:44px;padding:10px 20px;font-size:13.5px}
 
-/* Preserved live RetailPulse interactive drawer */
-.rp-interactive-wrap{margin-top:18px}
-.dash-view-tabs{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
-.dash-tab{background:transparent;border:0;color:var(--muted);font:500 13px var(--sans);padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+/* Unified Live Interactive Dashboards Hub */
+.dash-hub-wrap{margin-top:42px;scroll-margin-top:88px}
+.dash-hub-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:18px}
+.dash-hub-intro .eyebrow-tag{margin-bottom:6px}
+.dash-hub-intro h3{font:400 clamp(28px,3.2vw,38px)/1.06 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.dash-hub-intro h3 em{font-style:italic;color:var(--accent)}
+.dash-hub-intro p{font-size:14px;color:var(--muted);max-width:46ch}
+.dash-hub-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dash-proj-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow-sm);max-width:100%}
+.dash-proj-tab{background:transparent;border:0;color:var(--muted);font:500 13px var(--sans);padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dash-proj-tab small{font:400 11px var(--mono);opacity:.72}
+.dash-proj-tab.active{background:var(--ink);color:var(--bg)}
+.dash-proj-tab.active small{opacity:.8}
+.dash-proj-tab:hover:not(.active){color:var(--ink);background:var(--surface-warm)}
+.rp-interactive-wrap{margin-top:0}
+.dash-view-tabs{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:0;box-shadow:var(--shadow-sm)}
+.dash-tab{background:transparent;border:0;color:var(--muted);font:500 12.5px var(--sans);padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .2s ease;white-space:nowrap}
 .dash-tab.active{background:var(--ink);color:var(--bg)}
 .dash-tab:hover:not(.active){color:var(--ink)}
+.bi-empty{margin:14px 0;padding:12px 18px;border-radius:12px;background:#F7EFE7;border:1px solid #D9BFA6;color:#141413;font:400 13px var(--mono);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){
+  .dash-proj-tabs{border-radius:16px;width:100%}
+  .dash-proj-tab{flex:1 1 auto;justify-content:center;padding:8px 12px;font-size:12px}
+  .dash-proj-tab small{display:none}
+  .dash-view-tabs{width:100%;display:flex;border-radius:999px}
+  .dash-tab{flex:1 1 0;min-width:0;text-align:center;padding:8px 10px;font-size:12px}
+  .seg-ctl{flex-wrap:wrap;border-radius:14px}
+}
 
 .bi{border:1px solid var(--line);border-radius:24px;background:var(--surface);padding:clamp(18px,3vw,30px);box-shadow:var(--shadow-card)}
 .bi-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
@@ -562,8 +586,8 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
   .proj-metrics{grid-template-columns:repeat(3,1fr);gap:6px}
   .pm-item b{font-size:14.5px}
   .proj-actions .btn{width:100%}
-  .dash-view-tabs{display:flex;flex-direction:column;width:100%;border-radius:16px}
-  .dash-tab{width:100%;text-align:center}
+  .dash-view-tabs{display:flex;flex-direction:row;width:100%;border-radius:999px}
+  .dash-tab{flex:1 1 0;min-width:0;text-align:center;padding:8px 10px;font-size:12px}
   .bi{padding:16px 12px;border-radius:18px}
   .bi-filters{padding:10px}
   .hbr{grid-template-columns:minmax(64px,32%) 1fr auto;gap:8px;padding:6px 4px;font-size:12px}
@@ -838,11 +862,12 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
               <li>MySQL</li><li>SQL</li><li>Power BI</li><li>DAX</li><li>Power Query</li>
             </ul>
             <div class="proj-actions">
-              <a class="btn btn-primary" href="https://github.com/anjana242007/ecommerce-business-analytics" target="_blank" rel="noopener">
-                View on GitHub
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-              <button type="button" class="btn btn-outline js-lightbox" data-img="images/ecommerce-dashboard.png" data-caption="E-Commerce Business Analytics — Olist Executive Sales Overview (Power BI · 96,478 delivered orders · R$13.22M product revenue · R$15.42M incl. freight)">Preview Dashboard</button>
+              <button type="button" class="btn btn-primary js-launch-dash" data-dash="ecom">
+                Live Dashboard
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <a class="btn btn-outline" href="https://github.com/anjana242007/ecommerce-business-analytics" target="_blank" rel="noopener">GitHub ↗</a>
+              <button type="button" class="btn btn-outline js-lightbox" data-img="images/ecommerce-dashboard.png" data-caption="E-Commerce Business Analytics — Olist Executive Sales Overview (Power BI · 96,478 delivered orders · R$13.22M product revenue · R$15.42M incl. freight)">Screenshot</button>
             </div>
           </div>
         </article>
@@ -869,11 +894,12 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
               <li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Power BI</li><li>DAX</li>
             </ul>
             <div class="proj-actions">
-              <a class="btn btn-primary" href="https://github.com/anjana242007/HR-Analytics" target="_blank" rel="noopener">
-                View on GitHub
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-              <button type="button" class="btn btn-outline js-lightbox" data-img="images/hr-analytics-dashboard.png" data-caption="HR Analytics Dashboard — Employee Attrition &amp; Performance (Power BI · 1,500 employees · 19.17% attrition rate · ₹26,877 avg monthly income)">Preview Dashboard</button>
+              <button type="button" class="btn btn-primary js-launch-dash" data-dash="hr">
+                Live Dashboard
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <a class="btn btn-outline" href="https://github.com/anjana242007/HR-Analytics" target="_blank" rel="noopener">GitHub ↗</a>
+              <button type="button" class="btn btn-outline js-lightbox" data-img="images/hr-analytics-dashboard.png" data-caption="HR Analytics Dashboard — Employee Attrition &amp; Performance (Power BI · 1,500 employees · 19.17% attrition rate · ₹26,877 avg monthly income)">Screenshot</button>
             </div>
           </div>
         </article>
@@ -900,24 +926,266 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
               <li>Python</li><li>Pandas</li><li>Jupyter Notebook</li><li>Matplotlib</li><li>Power BI</li><li>DAX</li>
             </ul>
             <div class="proj-actions">
-              <a class="btn btn-primary" href="https://github.com/anjana242007/RetailPulse-Analytics" target="_blank" rel="noopener">
-                View on GitHub
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-              <button type="button" class="btn btn-outline" id="openDashModalBtn">Preview Screenshot</button>
+              <button type="button" class="btn btn-primary js-launch-dash" data-dash="retail">
+                Live Dashboard
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <a class="btn btn-outline" href="https://github.com/anjana242007/RetailPulse-Analytics" target="_blank" rel="noopener">GitHub ↗</a>
+              <button type="button" class="btn btn-outline" id="openDashModalBtn">Screenshot</button>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- Preserved Live Interactive Cross-Filtering Dashboard for RetailPulse -->
-      <div class="rp-interactive-wrap rv">
-        <div class="dash-view-tabs" role="tablist" aria-label="RetailPulse Dashboard View Modes">
-          <button type="button" class="dash-tab active" id="tabDashSim" role="tab" aria-selected="true">Live Interactive Explorer (9,994 rows)</button>
-          <button type="button" class="dash-tab" id="tabDashImg" role="tab" aria-selected="false">Original Power BI Screenshot</button>
+      <!-- Unified Live Interactive Dashboards Hub (All 3 Real Datasets) -->
+      <div class="dash-hub-wrap rv" id="live-dashboards">
+        <div class="dash-hub-intro">
+          <div>
+            <p class="eyebrow-tag">Interactive BI Suite · Real Source Data</p>
+            <h3>Explore all three <em>live dashboards.</em></h3>
+          </div>
+          <p>Switch between projects below to slice real datasets directly in your browser — every KPI card and chart cross-filters together.</p>
         </div>
 
-        <div class="bi" id="bi" role="group" aria-label="RetailPulse Interactive Sales Dashboard">
+        <div class="dash-hub-bar">
+          <div class="dash-proj-tabs" role="tablist" aria-label="Choose Interactive Project Dashboard">
+            <button type="button" class="dash-proj-tab active" data-proj="ecom" role="tab" aria-selected="true">01 E-Commerce <small>96,478</small></button>
+            <button type="button" class="dash-proj-tab" data-proj="hr" role="tab" aria-selected="false">02 HR Analytics <small>1,500</small></button>
+            <button type="button" class="dash-proj-tab" data-proj="retail" role="tab" aria-selected="false">03 RetailPulse <small>9,994</small></button>
+          </div>
+          <div class="dash-view-tabs" role="tablist" aria-label="Dashboard View Mode">
+            <button type="button" class="dash-tab active" id="tabDashSim" role="tab" aria-selected="true">Live Explorer</button>
+            <button type="button" class="dash-tab" id="tabDashImg" role="tab" aria-selected="false">Power BI Screenshot</button>
+          </div>
+        </div>
+
+        <div class="rp-interactive-wrap">
+          <!-- ===== DASHBOARD 1: E-COMMERCE BUSINESS ANALYTICS (OLIST) ===== -->
+          <div class="bi dash-pane" id="bi-ecom" role="group" aria-label="E-Commerce Business Analytics Interactive Dashboard">
+            <div class="bi-head">
+              <div>
+                <b>E-Commerce Business Analytics — Olist Live Explorer</b>
+                <span>Aggregated from 96,478 delivered orders &amp; 110,197 items across 23 active months · OR within filters, AND across filters</span>
+              </div>
+              <span class="bi-tag">Live Model · SQL-Verified</span>
+            </div>
+
+            <div class="bi-filters" role="toolbar" aria-label="E-Commerce slicers">
+              <div class="fg">
+                <span class="fl">State</span>
+                <details class="dd" id="ecDdState">
+                  <summary id="ecDdStateSum">All States</summary>
+                  <div class="dd-menu" id="ecDdStateMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Category</span>
+                <details class="dd" id="ecDdCat">
+                  <summary id="ecDdCatSum">All Categories</summary>
+                  <div class="dd-menu" id="ecDdCatMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Delivery</span>
+                <details class="dd" id="ecDdDel">
+                  <summary id="ecDdDelSum">All Statuses</summary>
+                  <div class="dd-menu" id="ecDdDelMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Customer</span>
+                <details class="dd" id="ecDdCust">
+                  <summary id="ecDdCustSum">All Customers</summary>
+                  <div class="dd-menu" id="ecDdCustMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Measure</span>
+                <span class="seg-ctl">
+                  <button type="button" class="pill active" data-ecmeas="rev" aria-pressed="true">Revenue</button>
+                  <button type="button" class="pill" data-ecmeas="freight" aria-pressed="false">Freight</button>
+                  <button type="button" class="pill" data-ecmeas="orders" aria-pressed="false">Orders</button>
+                  <button type="button" class="pill" data-ecmeas="items" aria-pressed="false">Units</button>
+                </span>
+              </div>
+              <button type="button" class="pill reset" id="ecReset" hidden>Clear filters</button>
+            </div>
+
+            <div class="bi-active" id="ecActive" aria-live="polite"></div>
+
+            <div class="bi-kpis">
+              <div class="bi-kpi"><small>Product Revenue</small><strong id="ec-k-rev">R$13.22<i>M</i></strong></div>
+              <div class="bi-kpi"><small>Delivered Orders</small><strong id="ec-k-orders">96,478</strong></div>
+              <div class="bi-kpi"><small>AOV (incl. Freight)</small><strong id="ec-k-aov">R$159.83</strong></div>
+              <div class="bi-kpi"><small>On-Time Rate</small><strong id="ec-k-ontime">91.89<i>%</i></strong></div>
+              <div class="bi-kpi"><small>Avg Review (Del.)</small><strong id="ec-k-review">4.16<i>/5</i></strong></div>
+            </div>
+
+            <div class="bi-empty" id="ecEmpty" style="display:none">
+              <span>No delivered orders match this filter combination.</span>
+              <button type="button" class="pill" id="ecEmptyClear">Clear Filters</button>
+            </div>
+
+            <div class="bi-grid">
+              <div class="bi-card wide">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+                  <h4 id="ec-t-trend" style="margin-bottom:0">Monthly Product Revenue (Sep 2016 – Aug 2018)</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click month point</small>
+                </div>
+                <div class="trend" id="ecTrend">
+                  <div id="ecTrendSvg"></div>
+                  <div class="tip" id="ecTrendTip" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="ec-t-cat" style="margin-bottom:0">Top Categories by Revenue</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click bar</small>
+                </div>
+                <ul class="hb" id="ec-hb-cat"></ul>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="ec-t-state" style="margin-bottom:0">Top States by Revenue</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click bar</small>
+                </div>
+                <ul class="hb" id="ec-hb-state"></ul>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 style="margin-bottom:0">Delivery Status &amp; Review Score</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click slice</small>
+                </div>
+                <div class="donut">
+                  <div id="ecDonutSvg"></div>
+                  <div class="lgs" id="ecDonutLegend"></div>
+                </div>
+              </div>
+              <div class="bi-card">
+                <h4>Verified Findings &amp; Data Notes</h4>
+                <ul class="bi-insights" style="grid-template-columns:1fr 1fr">
+                  <li><small>Top Category</small><b>Health &amp; Beauty (R$1.23M)</b></li>
+                  <li><small>Freight Total</small><b>R$2.20M (14.26% share)</b></li>
+                  <li><small>Repeat Rate</small><b>3.00% (2,801 customers)</b></li>
+                  <li><small>Avg Late Delay</small><b>8.87 days (7,826 orders)</b></li>
+                </ul>
+              </div>
+            </div>
+            <p class="bi-note">Exact SQL-matched rules: delivery status compares full timestamps (<code>delivered &lt;= estimated</code>) · Nov 2016 has no orders in Olist source data · Click any chart element to cross-filter.</p>
+          </div>
+
+          <!-- ===== DASHBOARD 2: HR ANALYTICS ===== -->
+          <div class="bi dash-pane" id="bi-hr" style="display:none" role="group" aria-label="HR Analytics Employee Attrition Interactive Dashboard">
+            <div class="bi-head">
+              <div>
+                <b>HR Analytics — Employee Attrition Live Explorer</b>
+                <span>Cross-filtered live from all 1,500 cleaned employee records (<code>hr_analytics_clean.csv</code>) · OR within filters, AND across filters</span>
+              </div>
+              <span class="bi-tag">Live Model · 1,500 Rows</span>
+            </div>
+
+            <div class="bi-filters" role="toolbar" aria-label="HR Analytics slicers">
+              <div class="fg">
+                <span class="fl">Department</span>
+                <details class="dd" id="hrDdDept">
+                  <summary id="hrDdDeptSum">All Departments</summary>
+                  <div class="dd-menu" id="hrDdDeptMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Job Role</span>
+                <details class="dd" id="hrDdRole">
+                  <summary id="hrDdRoleSum">All Roles</summary>
+                  <div class="dd-menu" id="hrDdRoleMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Gender</span>
+                <details class="dd" id="hrDdGen">
+                  <summary id="hrDdGenSum">All Genders</summary>
+                  <div class="dd-menu" id="hrDdGenMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Overtime</span>
+                <details class="dd" id="hrDdOt">
+                  <summary id="hrDdOtSum">All Overtime</summary>
+                  <div class="dd-menu" id="hrDdOtMenu"></div>
+                </details>
+              </div>
+              <div class="fg">
+                <span class="fl">Metric</span>
+                <span class="seg-ctl">
+                  <button type="button" class="pill active" data-hrmeas="rate" aria-pressed="true">Attrition %</button>
+                  <button type="button" class="pill" data-hrmeas="left" aria-pressed="false">Left Count</button>
+                  <button type="button" class="pill" data-hrmeas="total" aria-pressed="false">Headcount</button>
+                  <button type="button" class="pill" data-hrmeas="income" aria-pressed="false">Avg Income</button>
+                </span>
+              </div>
+              <button type="button" class="pill reset" id="hrReset" hidden>Clear filters</button>
+            </div>
+
+            <div class="bi-active" id="hrActive" aria-live="polite"></div>
+
+            <div class="bi-kpis">
+              <div class="bi-kpi"><small>Total Employees</small><strong id="hr-k-total">1,500</strong></div>
+              <div class="bi-kpi"><small>Employees Left</small><strong id="hr-k-left">282</strong></div>
+              <div class="bi-kpi"><small>Employees Stayed</small><strong id="hr-k-stayed">1,189</strong></div>
+              <div class="bi-kpi"><small>Attrition Rate</small><strong id="hr-k-rate">19.17<i>%</i></strong></div>
+              <div class="bi-kpi"><small>Avg Monthly Income</small><strong id="hr-k-income">₹26,877</strong></div>
+            </div>
+
+            <div class="bi-empty" id="hrEmpty" style="display:none">
+              <span>No employees match this filter combination.</span>
+              <button type="button" class="pill" id="hrEmptyClear">Clear Filters</button>
+            </div>
+
+            <div class="bi-grid">
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="hr-t-dept" style="margin-bottom:0">Attrition Rate by Department</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click bar</small>
+                </div>
+                <ul class="hb" id="hr-hb-dept"></ul>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="hr-t-role" style="margin-bottom:0">Top 8 Job Roles</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click bar</small>
+                </div>
+                <ul class="hb" id="hr-hb-role"></ul>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="hr-t-ot" style="margin-bottom:0">Overtime Status Comparison</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click bar</small>
+                </div>
+                <ul class="hb" id="hr-hb-ot"></ul>
+              </div>
+              <div class="bi-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <h4 id="hr-t-gen" style="margin-bottom:0">Employees &amp; Attrition by Gender</h4>
+                  <small style="font:400 11px var(--mono);color:var(--muted-light)">Click slice</small>
+                </div>
+                <div class="donut">
+                  <div id="hrDonutSvg"></div>
+                  <div class="lgs" id="hrDonutLegend"></div>
+                </div>
+              </div>
+              <div class="bi-card wide">
+                <h4>Data Quality &amp; Audit Notes (Transparent Reporting)</h4>
+                <ul class="bi-insights">
+                  <li><small>Duplicates Removed</small><b>30 rows (1,530 → 1,500)</b></li>
+                  <li><small>Flagged Outliers Excluded</small><b>6 rows (₹999,999 income)</b></li>
+                  <li><small>Unclassified Attrition</small><b>29 rows (22 blank + 7 spaced)</b></li>
+                </ul>
+              </div>
+            </div>
+            <p class="bi-note">Exact Power BI parity: Attrition Rate uses labelled <code>'Yes'</code> / (<code>'Yes'</code> + <code>'No'</code>) · 7 rows have untrimmed whitespace (<code>' Yes ': 2</code>, <code>' No ': 5</code>), explaining the 29-row difference in the original report.</p>
+          </div>
+
+          <!-- ===== DASHBOARD 3: RETAILPULSE ANALYTICS (PRESERVED) ===== -->
+          <div class="bi dash-pane" id="bi" style="display:none" role="group" aria-label="RetailPulse Interactive Sales Dashboard">
           <div class="bi-head">
             <div>
               <b>RetailPulse — Interactive Data Explorer</b>
@@ -1028,13 +1296,14 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
         </div>
 
         <div id="dashImgPanel" class="dash-panel" style="display:none">
-          <div class="dash-preview-wrap" id="dashTrigger" role="button" tabindex="0" aria-label="Click to enlarge RetailPulse Power BI Dashboard">
-            <img src="images/sales-dashboard.png" alt="RetailPulse Sales and Profitability Analysis Dashboard" class="dash-preview-img" loading="lazy">
+          <div class="dash-preview-wrap" id="dashTrigger" role="button" tabindex="0" aria-label="Click to enlarge Power BI Dashboard Screenshot">
+            <img id="dashPreviewImg" src="images/ecommerce-dashboard.png" alt="Power BI Dashboard Screenshot" class="dash-preview-img" loading="lazy">
             <div class="dash-overlay">
-              <span class="dash-overlay-badge">Power BI Report · 9,994 Cleaned Records</span>
+              <span class="dash-overlay-badge" id="dashPreviewBadge">Power BI Report · 96,478 Delivered Orders</span>
               <span class="dash-zoom-hint">Click to Expand Fullscreen</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -1274,26 +1543,77 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
   addEventListener('scroll',function(){ if(!pTick){pTick=true;requestAnimationFrame(prog);} },{passive:true});
   addEventListener('resize',prog); prog();
 
-  /* RetailPulse view switcher + universal project lightbox modal */
+  /* Unified 3-Project Dashboard Switcher + Universal Lightbox Modal */
   (function(){
+    var META={
+      ecom:{
+        pane:'#bi-ecom',
+        img:'images/ecommerce-dashboard.png',
+        alt:'E-Commerce Business Analytics Power BI Executive Sales Overview Dashboard',
+        badge:'Power BI Report · 96,478 Delivered Orders',
+        cap:'E-Commerce Business Analytics — Olist Executive Sales Overview (Power BI · 96,478 delivered orders · R$13.22M product revenue · R$15.42M incl. freight)'
+      },
+      hr:{
+        pane:'#bi-hr',
+        img:'images/hr-analytics-dashboard.png',
+        alt:'HR Analytics Employee Attrition Power BI Dashboard',
+        badge:'Power BI Report · 1,500 Cleaned Employee Rows',
+        cap:'HR Analytics Dashboard — Employee Attrition & Performance (Power BI · 1,500 employees · 19.17% attrition rate · ₹26,877 avg monthly income)'
+      },
+      retail:{
+        pane:'#bi',
+        img:'images/sales-dashboard.png',
+        alt:'RetailPulse Sales and Profitability Analysis Dashboard',
+        badge:'Power BI Report · 9,994 Cleaned Records',
+        cap:'RetailPulse Analytics — Retail Sales & Profitability Power BI Dashboard (9,994 cleaned records)'
+      }
+    };
+    var activeProj='ecom', mode='sim';
     var tabImg=$('#tabDashImg'), tabSim=$('#tabDashSim');
-    var pImg=$('#dashImgPanel'), pSim=$('#bi');
+    var pImg=$('#dashImgPanel'), prevImg=$('#dashPreviewImg'), prevBadge=$('#dashPreviewBadge');
     var modal=$('#dashModal'), modalImg=$('#dashModalImg'), modalCap=$('#dashModalCaption');
     var openBtn=$('#openDashModalBtn'), trigger=$('#dashTrigger');
     var closeBtn=$('#dashModalClose'), backdrop=$('#dashModalBackdrop');
+    var projBtns=$$('.dash-proj-tab');
 
-    if(tabImg && tabSim && pImg && pSim){
-      tabImg.addEventListener('click',function(){
-        tabImg.classList.add('active'); tabImg.setAttribute('aria-selected','true');
-        tabSim.classList.remove('active'); tabSim.setAttribute('aria-selected','false');
-        pImg.style.display='block'; pSim.style.display='none';
+    function syncHub(){
+      var info=META[activeProj];
+      projBtns.forEach(function(b){
+        var on=b.dataset.proj===activeProj;
+        b.classList.toggle('active',on);
+        b.setAttribute('aria-selected',on);
       });
-      tabSim.addEventListener('click',function(){
-        tabSim.classList.add('active'); tabSim.setAttribute('aria-selected','true');
-        tabImg.classList.remove('active'); tabImg.setAttribute('aria-selected','false');
-        pSim.style.display='block'; pImg.style.display='none';
+      if(tabSim && tabImg){
+        tabSim.classList.toggle('active',mode==='sim'); tabSim.setAttribute('aria-selected',mode==='sim');
+        tabImg.classList.toggle('active',mode==='img'); tabImg.setAttribute('aria-selected',mode==='img');
+      }
+      ['ecom','hr','retail'].forEach(function(k){
+        var el=$(META[k].pane);
+        if(el) el.style.display=(mode==='sim' && k===activeProj)?'block':'none';
       });
+      if(pImg) pImg.style.display=(mode==='img')?'block':'none';
+      if(prevImg){ prevImg.src=info.img; prevImg.alt=info.alt; }
+      if(prevBadge) prevBadge.textContent=info.badge;
     }
+
+    projBtns.forEach(function(b){
+      b.addEventListener('click',function(){
+        activeProj=b.dataset.proj;
+        syncHub();
+      });
+    });
+    if(tabImg) tabImg.addEventListener('click',function(){ mode='img'; syncHub(); });
+    if(tabSim) tabSim.addEventListener('click',function(){ mode='sim'; syncHub(); });
+
+    $$('.js-launch-dash').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        activeProj=btn.dataset.dash||'ecom';
+        mode='sim';
+        syncHub();
+        var hub=$('#live-dashboards');
+        if(hub) hub.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
 
     function openModal(src,caption){
       if(!modal) return;
@@ -1313,10 +1633,11 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
       el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(el.dataset.img, el.dataset.caption); } });
     });
     if(trigger){
-      trigger.addEventListener('click',function(){ openModal('images/sales-dashboard.png','RetailPulse Analytics — Retail Sales & Profitability Power BI Dashboard (9,994 cleaned records)'); });
-      trigger.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal('images/sales-dashboard.png','RetailPulse Analytics — Retail Sales & Profitability Power BI Dashboard (9,994 cleaned records)'); } });
+      trigger.addEventListener('click',function(){ var info=META[activeProj]; openModal(info.img,info.cap); });
+      trigger.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); var info=META[activeProj]; openModal(info.img,info.cap); } });
     }
-    if(openBtn) openBtn.addEventListener('click',function(){ openModal('images/sales-dashboard.png','RetailPulse Analytics — Retail Sales & Profitability Power BI Dashboard (9,994 cleaned records)'); });
+    if(openBtn) openBtn.addEventListener('click',function(){ openModal(META.retail.img,META.retail.cap); });
+    syncHub();
     if(closeBtn) closeBtn.addEventListener('click',closeModal);
     if(backdrop) backdrop.addEventListener('click',closeModal);
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
@@ -1772,6 +2093,391 @@ footer{background:var(--ink);color:rgba(250,247,242,.52);border-top:1px solid rg
 
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initEngine);
     else initEngine();
+  })();
+
+  /* ---------- E-Commerce Business Analytics (Olist): Live Cross-Filtering Engine ---------- */
+  (function(){
+    function initEcom(){
+      var root=document.getElementById('bi-ecom');
+      var D=window.ECOM_ANALYTICS_DATA;
+      if(!root||root._ecInit||!D||!D.rows) return;
+      root._ecInit=true;
+
+      function q(s,p){ return (p||root).querySelector(s); }
+      function qa(s,p){ return Array.prototype.slice.call((p||root).querySelectorAll(s)); }
+
+      var MONTHS=D.months, STATES=D.states, SNAMES=D.stateNames||{}, CATS=D.cats, DELS=D.delStatus, CUSTS=D.custTypes, ROWS=D.rows;
+      var DEL_COLORS=['#141413','#8B5E3C','#B0A594'];
+      var F={m:new Set(), s:new Set(), c:new Set(), d:new Set(), u:new Set()};
+      var MEAS='rev';
+
+      function getVal(r){ return MEAS==='freight'?r[6]:MEAS==='orders'?r[7]:MEAS==='items'?r[8]:r[5]; }
+      function measLabel(){ return MEAS==='freight'?'Freight Charges':MEAS==='orders'?'Delivered Orders':MEAS==='items'?'Units Sold':'Product Revenue'; }
+      function fmtBRL(n){
+        if(Math.abs(n)<0.005) return 'R$0.00';
+        var a=Math.abs(n), sg=n<0?'-':'';
+        if(a>=1e6) return sg+'R$'+(a/1e6).toFixed(2)+'<i>M</i>';
+        if(a>=1e3) return sg+'R$'+(a/1e3).toFixed(1)+'<i>K</i>';
+        return sg+'R$'+a.toFixed(2);
+      }
+      function fmtPlain(n){
+        if(MEAS==='orders'||MEAS==='items') return Math.abs(n)>=1000?(n/1000).toFixed(1)+'K':Math.round(n).toString();
+        var a=Math.abs(n), sg=n<0?'-':'';
+        if(a>=1e6) return sg+'R$'+(a/1e6).toFixed(2)+'M';
+        if(a>=1e3) return sg+'R$'+(a/1e3).toFixed(1)+'K';
+        return sg+'R$'+Math.round(a).toString();
+      }
+      function fmtMonth(ym){
+        var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var p=ym.split('-'); return M[(+p[1])-1]+" '"+p[0].slice(2);
+      }
+      function matches(r,ex){
+        if(ex!=='m'&&F.m.size>0&&!F.m.has(r[0])) return false;
+        if(ex!=='s'&&F.s.size>0&&!F.s.has(r[1])) return false;
+        if(ex!=='c'&&F.c.size>0&&!F.c.has(r[2])) return false;
+        if(ex!=='d'&&F.d.size>0&&!F.d.has(r[3])) return false;
+        if(ex!=='u'&&F.u.size>0&&!F.u.has(r[4])) return false;
+        return true;
+      }
+      function filt(ex){
+        var out=[];
+        for(var i=0;i<ROWS.length;i++) if(matches(ROWS[i],ex)) out.push(ROWS[i]);
+        return out;
+      }
+      function toggle(set,i){ if(set.has(i)) set.delete(i); else set.add(i); render(); }
+
+      function renderKpis(rows){
+        var rev=0,fr=0,ord=0,ont=0,elig=0,rs=0,rc=0;
+        for(var i=0;i<rows.length;i++){
+          var r=rows[i]; rev+=r[5]; fr+=r[6]; ord+=r[7];
+          if(r[3]===0) ont+=r[7];
+          elig+=r[10]; rs+=r[12]; rc+=r[13];
+        }
+        var aov=ord>0?((rev+fr)/ord):0;
+        var otr=elig>0?(ont/elig*100):0;
+        var avgR=rc>0?(rs/rc):0;
+        q('#ec-k-rev').innerHTML=ord===0&&rev===0?'R$0.00':fmtBRL(rev);
+        q('#ec-k-orders').textContent=ord.toLocaleString('en-US');
+        q('#ec-k-aov').innerHTML=ord>0?fmtBRL(aov):'R$0.00';
+        q('#ec-k-ontime').innerHTML=elig>0?(otr.toFixed(2)+'<i>%</i>'):'0.00<i>%</i>';
+        q('#ec-k-review').innerHTML=rc>0?(avgR.toFixed(2)+'<i>/5</i>'):'—';
+        q('#ecEmpty').style.display=(ord===0&&rev===0)?'flex':'none';
+      }
+
+      function renderTrend(rows){
+        q('#ec-t-trend').textContent='Monthly '+measLabel()+' (Sep 2016 – Aug 2018)';
+        var vals=new Array(MONTHS.length).fill(0), ords=new Array(MONTHS.length).fill(0);
+        for(var i=0;i<rows.length;i++){ var r=rows[i]; vals[r[0]]+=getVal(r); ords[r[0]]+=r[7]; }
+        var maxV=1,peakI=0,peakV=-1;
+        for(var m=0;m<MONTHS.length;m++){ if(vals[m]>maxV) maxV=vals[m]; if(vals[m]>peakV){ peakV=vals[m]; peakI=m; } }
+        var W=860,H=190,padX=36,padY=26,gW=W-padX*2,gH=H-padY*2,pts=[];
+        for(var m=0;m<MONTHS.length;m++){
+          pts.push({x:padX+(m/(MONTHS.length-1))*gW,y:H-padY-(maxV>0?(vals[m]/maxV)*gH:0),v:vals[m],o:ords[m],m:m});
+        }
+        var d='M '+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+        for(var i=1;i<pts.length;i++){
+          var p=pts[i-1],c=pts[i],cx=(p.x+(c.x-p.x)/2).toFixed(1);
+          d+=' C '+cx+' '+p.y.toFixed(1)+', '+cx+' '+c.y.toFixed(1)+', '+c.x.toFixed(1)+' '+c.y.toFixed(1);
+        }
+        var area=d+' L '+pts[pts.length-1].x.toFixed(1)+' '+(H-padY)+' L '+pts[0].x.toFixed(1)+' '+(H-padY)+' Z';
+        var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:190px;display:block;overflow:visible">';
+        svg+='<defs><linearGradient id="ecGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B5E3C" stop-opacity=".22"/><stop offset="100%" stop-color="#8B5E3C" stop-opacity="0"/></linearGradient></defs>';
+        [0.25,0.5,0.75,1].forEach(function(lv){
+          var gy=(H-padY-lv*gH).toFixed(1);
+          svg+='<line x1="'+padX+'" y1="'+gy+'" x2="'+(W-padX)+'" y2="'+gy+'" stroke="rgba(20,20,19,0.08)" stroke-dasharray="3 3"/>';
+        });
+        svg+='<path d="'+area+'" fill="url(#ecGrad)"/><path d="'+d+'" fill="none" stroke="#141413" stroke-width="2.2" stroke-linecap="round"/>';
+        pts.forEach(function(p){
+          var isSel=F.m.has(p.m),isDim=F.m.size>0&&!isSel,isPeak=(p.m===peakI&&p.v>0);
+          var rad=isSel?6:(isPeak?4.8:3.4),fill=isSel?'#8B5E3C':(isPeak?'#141413':'#FFFFFF');
+          svg+='<g class="ec-pt" data-ecm="'+p.m+'" style="cursor:pointer;opacity:'+(isDim?0.35:1)+'">';
+          svg+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(rad+8)+'" fill="transparent"/>';
+          svg+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+rad+'" fill="'+fill+'" stroke="#141413" stroke-width="'+(isSel?2:1.5)+'"/>';
+          if((p.m%3===0&&p.m<MONTHS.length-2)||p.m===MONTHS.length-1||isSel){
+            svg+='<text x="'+p.x.toFixed(1)+'" y="'+(H-5)+'" text-anchor="middle" fill="'+(isSel?'#141413':'#878074')+'" font-weight="'+(isSel?'600':'400')+'" font-size="10.5" font-family="JetBrains Mono,monospace">'+fmtMonth(MONTHS[p.m])+'</text>';
+          }
+          svg+='</g>';
+        });
+        svg+='</svg>';
+        q('#ecTrendSvg').innerHTML=svg;
+        var tip=q('#ecTrendTip');
+        qa('.ec-pt').forEach(function(el){
+          var mi=+el.dataset.ecm, pd=pts[mi];
+          el.addEventListener('mouseenter',function(){
+            tip.innerHTML='<b>'+MONTHS[mi]+'</b>: '+fmtPlain(pd.v)+(MEAS!=='orders'?' ('+pd.o.toLocaleString('en-US')+' orders)':'');
+            tip.style.opacity='1'; tip.style.left=(pd.x/W*100).toFixed(1)+'%'; tip.style.top=(pd.y/H*100).toFixed(1)+'%';
+          });
+          el.addEventListener('mouseleave',function(){ tip.style.opacity='0'; });
+        });
+      }
+
+      function renderCats(rows){
+        q('#ec-t-cat').textContent='Top Categories by '+measLabel();
+        var arr=CATS.map(function(nm,i){ return {i:i,name:nm,v:0}; });
+        for(var j=0;j<rows.length;j++) arr[rows[j][2]].v+=getVal(rows[j]);
+        arr.sort(function(a,b){ return b.v-a.v; });
+        var maxV=arr[0]&&arr[0].v>0?arr[0].v:1;
+        q('#ec-hb-cat').innerHTML=arr.slice(0,9).map(function(x,rk){
+          var sel=F.c.has(x.i), dim=F.c.size>0&&!sel, pct=(x.v/maxV*100).toFixed(1);
+          return '<li><button type="button" class="hbr'+(sel?' lead':'')+(dim?' dim':'')+'" data-ecc="'+x.i+'" aria-pressed="'+sel+'">'+
+            '<span class="l"><span style="color:var(--muted-light);font-size:11px;margin-right:6px">#'+(rk+1)+'</span>'+x.name+'</span>'+
+            '<span class="t"><i style="width:'+pct+'%"></i></span><span class="v">'+fmtPlain(x.v)+'</span></button></li>';
+        }).join('');
+      }
+
+      function renderStates(rows){
+        q('#ec-t-state').textContent='Top States by '+measLabel();
+        var arr=STATES.map(function(st,i){ return {i:i,name:st==='Other'?'Other (17 states)':st,v:0}; });
+        for(var j=0;j<rows.length;j++) arr[rows[j][1]].v+=getVal(rows[j]);
+        arr.sort(function(a,b){ return b.v-a.v; });
+        var maxV=arr[0]&&arr[0].v>0?arr[0].v:1;
+        q('#ec-hb-state').innerHTML=arr.slice(0,9).map(function(x,rk){
+          var sel=F.s.has(x.i), dim=F.s.size>0&&!sel, pct=(x.v/maxV*100).toFixed(1);
+          return '<li><button type="button" class="hbr'+(sel?' lead':'')+(dim?' dim':'')+'" data-ecs="'+x.i+'" aria-pressed="'+sel+'">'+
+            '<span class="l"><span style="color:var(--muted-light);font-size:11px;margin-right:6px">#'+(rk+1)+'</span>'+x.name+'</span>'+
+            '<span class="t"><i style="width:'+pct+'%"></i></span><span class="v">'+fmtPlain(x.v)+'</span></button></li>';
+        }).join('');
+      }
+
+      function renderDel(rows){
+        var list=DELS.map(function(nm,i){ return {i:i,name:nm,o:0,rs:0,rc:0}; });
+        for(var j=0;j<rows.length;j++){ var r=rows[j],t=list[r[3]]; t.o+=r[7]; t.rs+=r[12]; t.rc+=r[13]; }
+        var tot=list.reduce(function(a,b){ return a+b.o; },0);
+        var R=45,circ=2*Math.PI*R,off=0;
+        var svg='<svg viewBox="0 0 130 130" style="width:130px;height:130px;display:block;transform:rotate(-90deg)"><circle cx="65" cy="65" r="'+R+'" fill="none" stroke="rgba(20,20,19,0.08)" stroke-width="15"/>';
+        list.forEach(function(it){
+          if(tot<=0||it.o<=0) return;
+          var frac=it.o/tot,dash=frac*circ,sel=F.d.has(it.i),dim=F.d.size>0&&!sel;
+          svg+='<circle data-ecd="'+it.i+'" cx="65" cy="65" r="'+R+'" fill="none" stroke="'+DEL_COLORS[it.i]+'" stroke-width="'+(sel?19:15)+'" ';
+          svg+=frac>=0.9999?'style="cursor:pointer;opacity:'+(dim?.3:1)+'"/>':'stroke-dasharray="'+dash.toFixed(2)+' '+(circ-dash).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" style="cursor:pointer;opacity:'+(dim?.3:1)+';transition:opacity .25s"/>';
+          off+=dash;
+        });
+        svg+='</svg>';
+        q('#ecDonutSvg').innerHTML=svg;
+        q('#ecDonutLegend').innerHTML=list.map(function(it){
+          var sel=F.d.has(it.i),dim=F.d.size>0&&!sel;
+          var pct=tot>0?(it.o/tot*100).toFixed(1):'0.0';
+          var star=it.rc>0?(' · '+(it.rs/it.rc).toFixed(2)+'★'):'';
+          return '<button type="button" class="lgb'+(dim?' dim':'')+'" data-ecd="'+it.i+'" aria-pressed="'+sel+'">'+
+            '<i style="background:'+DEL_COLORS[it.i]+'"></i><span>'+it.name+'</span>'+
+            '<span class="v">'+it.o.toLocaleString('en-US')+' <small style="color:var(--muted-light)">('+pct+'%'+star+')</small></span></button>';
+        }).join('');
+      }
+
+      function initSlicers(){
+        q('#ecDdStateMenu').innerHTML=STATES.map(function(s,i){ return '<label><input type="checkbox" data-ecd-k="s" data-i="'+i+'"> '+(SNAMES[s]||s)+'</label>'; }).join('');
+        q('#ecDdCatMenu').innerHTML=CATS.map(function(c,i){ return '<label><input type="checkbox" data-ecd-k="c" data-i="'+i+'"> '+c+'</label>'; }).join('');
+        q('#ecDdDelMenu').innerHTML=DELS.map(function(d,i){ return '<label><input type="checkbox" data-ecd-k="d" data-i="'+i+'"> '+d+'</label>'; }).join('');
+        q('#ecDdCustMenu').innerHTML=CUSTS.map(function(u,i){ return '<label><input type="checkbox" data-ecd-k="u" data-i="'+i+'"> '+u+'</label>'; }).join('');
+      }
+
+      function syncSlicers(){
+        function setSum(id,set,arr,allL,pl){
+          q(id).textContent=set.size===0?allL:(set.size===1?arr[Array.from(set)[0]]:set.size+' '+pl);
+        }
+        setSum('#ecDdStateSum',F.s,STATES,'All States','States');
+        setSum('#ecDdCatSum',F.c,CATS,'All Categories','Categories');
+        setSum('#ecDdDelSum',F.d,DELS,'All Statuses','Statuses');
+        setSum('#ecDdCustSum',F.u,CUSTS,'All Customers','Types');
+        qa('.dd-menu input').forEach(function(inp){ var k=inp.dataset.ecdK; if(k) inp.checked=F[k].has(+inp.dataset.i); });
+        qa('[data-ecmeas]').forEach(function(b){ var on=b.dataset.ecmeas===MEAS; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); });
+        var chips='';
+        F.s.forEach(function(i){ chips+='<button type="button" class="af" data-ecrm="s" data-i="'+i+'">State: '+STATES[i]+'</button>'; });
+        F.c.forEach(function(i){ chips+='<button type="button" class="af" data-ecrm="c" data-i="'+i+'">Category: '+CATS[i]+'</button>'; });
+        F.d.forEach(function(i){ chips+='<button type="button" class="af" data-ecrm="d" data-i="'+i+'">Delivery: '+DELS[i]+'</button>'; });
+        F.u.forEach(function(i){ chips+='<button type="button" class="af" data-ecrm="u" data-i="'+i+'">Customer: '+CUSTS[i]+'</button>'; });
+        F.m.forEach(function(i){ chips+='<button type="button" class="af" data-ecrm="m" data-i="'+i+'">Month: '+MONTHS[i]+'</button>'; });
+        q('#ecActive').innerHTML=chips;
+        q('#ecReset').hidden=!chips;
+      }
+
+      function clearAll(){ F.m.clear(); F.s.clear(); F.c.clear(); F.d.clear(); F.u.clear(); render(); }
+
+      function render(){
+        renderKpis(filt());
+        renderTrend(filt('m'));
+        renderCats(filt('c'));
+        renderStates(filt('s'));
+        renderDel(filt('d'));
+        syncSlicers();
+      }
+
+      root.addEventListener('click',function(e){
+        var el;
+        if((el=e.target.closest('.ec-pt'))){ toggle(F.m,+el.dataset.ecm); return; }
+        if((el=e.target.closest('[data-ecc]'))){ toggle(F.c,+el.dataset.ecc); return; }
+        if((el=e.target.closest('[data-ecs]'))){ toggle(F.s,+el.dataset.ecs); return; }
+        if((el=e.target.closest('[data-ecd]'))){ toggle(F.d,+el.dataset.ecd); return; }
+        if((el=e.target.closest('[data-ecmeas]'))){ MEAS=el.dataset.ecmeas; render(); return; }
+        if((el=e.target.closest('[data-ecrm]'))){ F[el.dataset.ecrm].delete(+el.dataset.i); render(); return; }
+        if(e.target.closest('#ecReset')||e.target.closest('#ecEmptyClear')) clearAll();
+      });
+      root.addEventListener('change',function(e){
+        var inp=e.target.closest('.dd-menu input'); if(!inp||!inp.dataset.ecdK) return;
+        if(inp.checked) F[inp.dataset.ecdK].add(+inp.dataset.i); else F[inp.dataset.ecdK].delete(+inp.dataset.i);
+        render();
+      });
+
+      initSlicers();
+      render();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initEcom);
+    else initEcom();
+  })();
+
+  /* ---------- HR Analytics: Live Cross-Filtering Engine (1,500 exact rows) ---------- */
+  (function(){
+    function initHr(){
+      var root=document.getElementById('bi-hr');
+      var D=window.HR_ANALYTICS_DATA;
+      if(!root||root._hrInit||!D||!D.rows) return;
+      root._hrInit=true;
+
+      function q(s,p){ return (p||root).querySelector(s); }
+      function qa(s,p){ return Array.prototype.slice.call((p||root).querySelectorAll(s)); }
+
+      var DEPTS=D.depts, ROLES=D.roles, GENS=D.genders, OTS=D.ots, ROWS=D.rows;
+      var GEN_COLORS=['#141413','#8B5E3C','#5A6B5D','#B0A594'];
+      var F={d:new Set(), r:new Set(), g:new Set(), o:new Set()};
+      var MEAS='rate';
+
+      function measLabel(){ return MEAS==='left'?'Employees Left':MEAS==='total'?'Headcount':MEAS==='income'?'Avg Monthly Income':'Attrition Rate'; }
+      function matches(row,ex){
+        if(ex!=='d'&&F.d.size>0&&!F.d.has(row[2])) return false;
+        if(ex!=='r'&&F.r.size>0&&!F.r.has(row[3])) return false;
+        if(ex!=='g'&&F.g.size>0&&!F.g.has(row[1])) return false;
+        if(ex!=='o'&&F.o.size>0&&!F.o.has(row[8])) return false;
+        return true;
+      }
+      function filt(ex){
+        var out=[];
+        for(var i=0;i<ROWS.length;i++) if(matches(ROWS[i],ex)) out.push(ROWS[i]);
+        return out;
+      }
+      function toggle(set,i){ if(set.has(i)) set.delete(i); else set.add(i); render(); }
+      function statsOf(rows){
+        var tot=rows.length, left=0, stay=0, incS=0, incC=0;
+        for(var i=0;i<rows.length;i++){
+          var x=rows[i];
+          if(x[7]===1) left++; else if(x[7]===0) stay++;
+          if(x[4]>=0 && x[4]<999999){ incS+=x[4]; incC++; }
+        }
+        return {tot:tot,left:left,stay:stay,rate:(left+stay)>0?(left/(left+stay)*100):0,inc:incC>0?(incS/incC):0};
+      }
+      function valOf(st){ return MEAS==='left'?st.left:MEAS==='total'?st.tot:MEAS==='income'?st.inc:st.rate; }
+      function fmtV(st){
+        if(MEAS==='left') return st.left+' / '+(st.left+st.stay);
+        if(MEAS==='total') return st.tot.toLocaleString('en-US');
+        if(MEAS==='income') return st.inc>0?('₹'+Math.round(st.inc).toLocaleString('en-IN')):'—';
+        return st.rate.toFixed(1)+'%';
+      }
+
+      function renderKpis(rows){
+        var s=statsOf(rows);
+        q('#hr-k-total').textContent=s.tot.toLocaleString('en-US');
+        q('#hr-k-left').textContent=s.left.toLocaleString('en-US');
+        q('#hr-k-stayed').textContent=s.stay.toLocaleString('en-US');
+        q('#hr-k-rate').innerHTML=(s.left+s.stay)>0?(s.rate.toFixed(2)+'<i>%</i>'):'0.00<i>%</i>';
+        q('#hr-k-income').textContent=s.inc>0?('₹'+Math.round(s.inc).toLocaleString('en-IN')):'₹0';
+        q('#hrEmpty').style.display=s.tot===0?'flex':'none';
+      }
+
+      function renderBars(rows,idxPos,labels,targetSel,attrName,fSet,titleSel,titlePrefix,limit){
+        q(titleSel).textContent=titlePrefix+' ('+measLabel()+')';
+        var buckets=labels.map(function(nm,i){ return {i:i,name:nm,rows:[]}; });
+        for(var j=0;j<rows.length;j++) buckets[rows[j][idxPos]].rows.push(rows[j]);
+        var list=buckets.map(function(b){ var st=statsOf(b.rows); return {i:b.i,name:b.name,st:st,v:valOf(st)}; }).filter(function(x){ return x.name!=='Unknown'||x.st.tot>0; });
+        list.sort(function(a,b){ return b.v-a.v; });
+        if(limit) list=list.slice(0,limit);
+        var maxV=list.length&&list[0].v>0?list[0].v:1;
+        q(targetSel).innerHTML=list.map(function(x){
+          var sel=fSet.has(x.i), dim=fSet.size>0&&!sel, pct=(x.v/maxV*100).toFixed(1);
+          return '<li><button type="button" class="hbr'+(sel?' lead':'')+(dim?' dim':'')+'" '+attrName+'="'+x.i+'" aria-pressed="'+sel+'">'+
+            '<span class="l">'+x.name+'</span><span class="t"><i style="width:'+pct+'%"></i></span><span class="v">'+fmtV(x.st)+'</span></button></li>';
+        }).join('');
+      }
+
+      function renderGen(rows){
+        var list=GENS.map(function(nm,i){ return {i:i,name:nm,rows:[]}; });
+        for(var j=0;j<rows.length;j++) list[rows[j][1]].rows.push(rows[j]);
+        var tot=rows.length, R=45, circ=2*Math.PI*R, off=0;
+        var svg='<svg viewBox="0 0 130 130" style="width:130px;height:130px;display:block;transform:rotate(-90deg)"><circle cx="65" cy="65" r="'+R+'" fill="none" stroke="rgba(20,20,19,0.08)" stroke-width="15"/>';
+        list.forEach(function(it){
+          var cnt=it.rows.length; if(tot<=0||cnt<=0) return;
+          var frac=cnt/tot,dash=frac*circ,sel=F.g.has(it.i),dim=F.g.size>0&&!sel;
+          svg+='<circle data-hrg="'+it.i+'" cx="65" cy="65" r="'+R+'" fill="none" stroke="'+GEN_COLORS[it.i]+'" stroke-width="'+(sel?19:15)+'" ';
+          svg+=frac>=0.9999?'style="cursor:pointer;opacity:'+(dim?.3:1)+'"/>':'stroke-dasharray="'+dash.toFixed(2)+' '+(circ-dash).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" style="cursor:pointer;opacity:'+(dim?.3:1)+';transition:opacity .25s"/>';
+          off+=dash;
+        });
+        svg+='</svg>';
+        q('#hrDonutSvg').innerHTML=svg;
+        q('#hrDonutLegend').innerHTML=list.map(function(it){
+          var st=statsOf(it.rows), sel=F.g.has(it.i), dim=F.g.size>0&&!sel;
+          var pct=tot>0?(st.tot/tot*100).toFixed(1):'0.0';
+          return '<button type="button" class="lgb'+(dim?' dim':'')+'" data-hrg="'+it.i+'" aria-pressed="'+sel+'">'+
+            '<i style="background:'+GEN_COLORS[it.i]+'"></i><span>'+it.name+'</span>'+
+            '<span class="v">'+st.tot+' <small style="color:var(--muted-light)">('+pct+'% · '+st.rate.toFixed(1)+'% left)</small></span></button>';
+        }).join('');
+      }
+
+      function initSlicers(){
+        q('#hrDdDeptMenu').innerHTML=DEPTS.map(function(x,i){ return '<label><input type="checkbox" data-hr-k="d" data-i="'+i+'"> '+x+'</label>'; }).join('');
+        q('#hrDdRoleMenu').innerHTML=ROLES.map(function(x,i){ return '<label><input type="checkbox" data-hr-k="r" data-i="'+i+'"> '+x+'</label>'; }).join('');
+        q('#hrDdGenMenu').innerHTML=GENS.map(function(x,i){ return '<label><input type="checkbox" data-hr-k="g" data-i="'+i+'"> '+x+'</label>'; }).join('');
+        q('#hrDdOtMenu').innerHTML=OTS.map(function(x,i){ return '<label><input type="checkbox" data-hr-k="o" data-i="'+i+'"> '+x+'</label>'; }).join('');
+      }
+
+      function syncSlicers(){
+        function setSum(id,set,arr,allL,pl){
+          q(id).textContent=set.size===0?allL:(set.size===1?arr[Array.from(set)[0]]:set.size+' '+pl);
+        }
+        setSum('#hrDdDeptSum',F.d,DEPTS,'All Departments','Depts');
+        setSum('#hrDdRoleSum',F.r,ROLES,'All Roles','Roles');
+        setSum('#hrDdGenSum',F.g,GENS,'All Genders','Genders');
+        setSum('#hrDdOtSum',F.o,OTS,'All Overtime','Values');
+        qa('.dd-menu input').forEach(function(inp){ var k=inp.dataset.hrK; if(k) inp.checked=F[k].has(+inp.dataset.i); });
+        qa('[data-hrmeas]').forEach(function(b){ var on=b.dataset.hrmeas===MEAS; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); });
+        var chips='';
+        F.d.forEach(function(i){ chips+='<button type="button" class="af" data-hrrm="d" data-i="'+i+'">Dept: '+DEPTS[i]+'</button>'; });
+        F.r.forEach(function(i){ chips+='<button type="button" class="af" data-hrrm="r" data-i="'+i+'">Role: '+ROLES[i]+'</button>'; });
+        F.g.forEach(function(i){ chips+='<button type="button" class="af" data-hrrm="g" data-i="'+i+'">Gender: '+GENS[i]+'</button>'; });
+        F.o.forEach(function(i){ chips+='<button type="button" class="af" data-hrrm="o" data-i="'+i+'">Overtime: '+OTS[i]+'</button>'; });
+        q('#hrActive').innerHTML=chips;
+        q('#hrReset').hidden=!chips;
+      }
+
+      function clearAll(){ F.d.clear(); F.r.clear(); F.g.clear(); F.o.clear(); render(); }
+
+      function render(){
+        renderKpis(filt());
+        renderBars(filt('d'),2,DEPTS,'#hr-hb-dept','data-hrd',F.d,'#hr-t-dept','Departments',0);
+        renderBars(filt('r'),3,ROLES,'#hr-hb-role','data-hrr',F.r,'#hr-t-role','Top 8 Job Roles',8);
+        renderBars(filt('o'),8,OTS,'#hr-hb-ot','data-hro',F.o,'#hr-t-ot','Overtime Status',0);
+        renderGen(filt('g'));
+        syncSlicers();
+      }
+
+      root.addEventListener('click',function(e){
+        var el;
+        if((el=e.target.closest('[data-hrd]'))){ toggle(F.d,+el.dataset.hrd); return; }
+        if((el=e.target.closest('[data-hrr]'))){ toggle(F.r,+el.dataset.hrr); return; }
+        if((el=e.target.closest('[data-hro]'))){ toggle(F.o,+el.dataset.hro); return; }
+        if((el=e.target.closest('[data-hrg]'))){ toggle(F.g,+el.dataset.hrg); return; }
+        if((el=e.target.closest('[data-hrmeas]'))){ MEAS=el.dataset.hrmeas; render(); return; }
+        if((el=e.target.closest('[data-hrrm]'))){ F[el.dataset.hrrm].delete(+el.dataset.i); render(); return; }
+        if(e.target.closest('#hrReset')||e.target.closest('#hrEmptyClear')) clearAll();
+      });
+      root.addEventListener('change',function(e){
+        var inp=e.target.closest('.dd-menu input'); if(!inp||!inp.dataset.hrK) return;
+        if(inp.checked) F[inp.dataset.hrK].add(+inp.dataset.i); else F[inp.dataset.hrK].delete(+inp.dataset.i);
+        render();
+      });
+
+      initSlicers();
+      render();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initHr);
+    else initHr();
   })();
 
   /* Subtle reveal + count-up */
